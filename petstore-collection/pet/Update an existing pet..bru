@@ -1,0 +1,52 @@
+meta {
+  name: Update an existing pet.
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/pet
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": 1,
+    "name": "doggie",
+    "category": {
+      "id": 1,
+      "name": "Dogs"
+    },
+    "photoUrls": ["https://example.com/dog.jpg"],
+    "tags": [
+      {
+        "id": 1,
+        "name": "friendly"
+      }
+    ],
+    "status": "available"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq 1
+  res.body.name: eq doggie
+}
+
+tests {
+  test("should return 200 OK", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("should return updated pet", function() {
+    const body = res.getBody();
+    expect(body.id).to.equal(1);
+    expect(body.name).to.equal("doggie");
+  });
+}
+
+docs {
+  Update an existing pet by Id.
+}

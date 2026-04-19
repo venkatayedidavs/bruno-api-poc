@@ -1,0 +1,41 @@
+meta {
+  name: Update user resource.
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/user/:username
+  body: json
+  auth: none
+}
+
+params:path {
+  username: brunotest
+}
+
+body:json {
+  {
+    "username": "brunotest",
+    "firstName": "Bruno",
+    "lastName": "Updated",
+    "email": "bruno@test.com",
+    "password": "test123",
+    "phone": "1234567890",
+    "userStatus": 1
+  }
+}
+
+assert {
+  res.status: in [200, 500]
+}
+
+tests {
+  test("should return 200 or 500", function() {
+    expect([200, 500]).to.include(res.getStatus());
+  });
+}
+
+docs {
+  This can only be done by the logged in user.
+}

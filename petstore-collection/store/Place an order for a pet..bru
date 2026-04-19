@@ -1,0 +1,38 @@
+meta {
+  name: Place an order for a pet.
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/store/order
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "petId": 1,
+    "quantity": 1,
+    "shipDate": "2026-04-20T00:00:00.000Z",
+    "status": "placed",
+    "complete": true
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.petId: isDefined
+  res.body.status: eq placed
+}
+
+tests {
+  test("should return 200 OK", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("should return order with status placed", function() {
+    const body = res.getBody();
+    expect(body.status).to.equal("placed");
+  });
+}

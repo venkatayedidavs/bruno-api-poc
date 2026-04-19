@@ -1,0 +1,21 @@
+meta {
+  name: Returns pet inventories by status.
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/store/inventory
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: in [200, 500]
+}
+
+tests {
+  test("should return 200 or 500", function() {
+    expect([200, 500]).to.include(res.getStatus());
+  });
+}

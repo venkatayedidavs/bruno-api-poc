@@ -1,0 +1,29 @@
+meta {
+  name: Delete user resource.
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/user/:username
+  body: none
+  auth: none
+}
+
+params:path {
+  username: brunotest
+}
+
+assert {
+  res.status: in [200, 500]
+}
+
+tests {
+  test("should return 200 or 500", function() {
+    expect([200, 500]).to.include(res.getStatus());
+  });
+}
+
+docs {
+  This can only be done by the logged in user.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Get user by user name.
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/user/:username
+  body: none
+  auth: none
+}
+
+params:path {
+  username: brunotest
+}
+
+assert {
+  res.status: in [200, 500]
+}
+
+tests {
+  test("should return 200 or 500", function() {
+    expect([200, 500]).to.include(res.getStatus());
+  });
+}

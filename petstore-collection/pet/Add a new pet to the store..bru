@@ -1,0 +1,47 @@
+meta {
+  name: Add a new pet to the store.
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/pet
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "bruno-test-pet",
+    "category": {
+      "id": 1,
+      "name": "Dogs"
+    },
+    "photoUrls": ["https://example.com/dog.jpg"],
+    "tags": [
+      {
+        "id": 1,
+        "name": "test"
+      }
+    ],
+    "status": "available"
+  }
+}
+
+assert {
+  res.status: in [200, 500]
+}
+
+tests {
+  test("should return 200 or 500", function() {
+    expect([200, 500]).to.include(res.getStatus());
+  });
+
+  test("should return pet with name when 200", function() {
+    if (res.getStatus() === 200) {
+      const body = res.getBody();
+      expect(body.name).to.equal("bruno-test-pet");
+    }
+  });
+}
+

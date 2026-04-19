@@ -1,0 +1,25 @@
+meta {
+  name: Delete purchase order by identifier.
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/store/order/:orderId
+  body: none
+  auth: none
+}
+
+params:path {
+  orderId: 1
+}
+
+assert {
+  res.status: in [200, 404]
+}
+
+tests {
+  test("should return 200 or 404", function() {
+    expect([200, 404]).to.include(res.getStatus());
+  });
+}

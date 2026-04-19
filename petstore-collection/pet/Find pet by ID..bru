@@ -1,0 +1,37 @@
+meta {
+  name: Find pet by ID.
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/pet/:petId
+  body: none
+  auth: none
+}
+
+params:path {
+  petId: 1
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: isDefined
+  res.body.name: isDefined
+}
+
+tests {
+  test("should return 200 OK", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("should return a pet object with id", function() {
+    const body = res.getBody();
+    expect(body.id).to.be.a('number');
+    expect(body.name).to.be.a('string');
+  });
+}
+
+docs {
+  Returns a single pet.
+}

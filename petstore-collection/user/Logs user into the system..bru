@@ -1,0 +1,26 @@
+meta {
+  name: Logs user into the system.
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/user/login
+  body: none
+  auth: none
+}
+
+params:query {
+  username: brunotest
+  password: test123
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should return 200 OK", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

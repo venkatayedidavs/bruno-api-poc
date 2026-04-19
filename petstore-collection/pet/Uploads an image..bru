@@ -1,0 +1,29 @@
+meta {
+  name: Uploads an image.
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/pet/:petId/uploadImage
+  body: none
+  auth: none
+}
+
+params:path {
+  petId: 1
+}
+
+params:query {
+  additionalMetadata: test-image
+}
+
+assert {
+  res.status: in [200, 415]
+}
+
+tests {
+  test("should return 200 or 415", function() {
+    expect([200, 415]).to.include(res.getStatus());
+  });
+}

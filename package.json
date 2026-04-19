@@ -1,0 +1,14 @@
+{
+  "name": "bruno-api-poc",
+  "version": "1.0.0",
+  "description": "Bruno API collections for CI/CD",
+  "scripts": {
+    "test": "dotenv -- bash -c 'cd petstore-collection && bru run --env \"Environment 1\"'",
+    "test:petstore": "dotenv -- bash -c 'cd petstore-collection && bru run --env \"Environment 1\"'",
+    "test:petstore:html": "dotenv -- bash -c 'cd petstore-collection && bru run --env \"Environment 1\" --output ../results/results.html --format html'"
+  },
+  "devDependencies": {
+    "@usebruno/cli": "^1.36.3",
+    "dotenv-cli": "^11.0.0"
+  }
+}

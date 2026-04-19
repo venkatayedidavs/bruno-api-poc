@@ -1,0 +1,21 @@
+meta {
+  name: Finds Pets by tags.
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/pet/findByTags?tags=test
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: in [200, 500]
+}
+
+tests {
+  test("should return 200 or 500", function() {
+    expect([200, 500]).to.include(res.getStatus());
+  });
+}

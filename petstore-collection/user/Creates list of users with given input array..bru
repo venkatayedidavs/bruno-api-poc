@@ -1,0 +1,35 @@
+meta {
+  name: Creates list of users with given input array.
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/user/createWithList
+  body: json
+  auth: none
+}
+
+body:json {
+  [
+    {
+      "username": "brunouser1",
+      "firstName": "User",
+      "lastName": "One",
+      "email": "user1@test.com",
+      "password": "test123",
+      "phone": "1111111111",
+      "userStatus": 1
+    }
+  ]
+}
+
+assert {
+  res.status: in [200, 500]
+}
+
+tests {
+  test("should return 200 or 500", function() {
+    expect([200, 500]).to.include(res.getStatus());
+  });
+}

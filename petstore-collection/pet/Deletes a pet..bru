@@ -1,0 +1,29 @@
+meta {
+  name: Deletes a pet.
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/pet/:petId
+  body: none
+  auth: none
+}
+
+params:path {
+  petId: 1
+}
+
+headers {
+  api_key: special-key
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should return 200 OK", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
