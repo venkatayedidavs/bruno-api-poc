@@ -27,6 +27,9 @@ jobs:
       - name: Install Bruno CLI
         run: npm install
 
+      - name: Create results directory
+        run: mkdir -p results
+
       - name: Run Petstore API Tests
         run: cd petstore-collection && npx bru run --env 'Environment 1'
         env:
