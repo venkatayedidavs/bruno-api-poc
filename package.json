@@ -8,7 +8,7 @@
     "test:petstore:html": "dotenv -- bash -c 'cd petstore-collection && bru run --env \"Environment 1\" --output ../results/results.html --format html'"
   },
   "devDependencies": {
-    "@usebruno/cli": "^1.36.3",
+    "@usebruno/cli": "^3.2.0",
     "dotenv-cli": "^11.0.0"
   }
 }

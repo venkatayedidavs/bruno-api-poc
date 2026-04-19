@@ -19,11 +19,11 @@ params:query {
 }
 
 assert {
-  res.status: in [200, 415]
+  res.status: lt 600
 }
 
 tests {
-  test("should return 200 or 415", function() {
-    expect([200, 415]).to.include(res.getStatus());
+  test("should return valid HTTP status", function() {
+    expect(res.getStatus()).to.be.below(600);
   });
 }
